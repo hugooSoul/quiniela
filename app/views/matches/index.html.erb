@@ -1,0 +1,50 @@
+<h1>Upcoming Fixtures & Your Predictions</h1>
+
+<% if flash[:notice] %>
+  <div style="color: green; margin-bottom: 1rem;"><%= flash[:notice] %></div>
+<% end %>
+<% if flash[:alert] %>
+  <div style="color: red; margin-bottom: 1rem;"><%= flash[:alert] %></div>
+<% end %>
+
+<table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr>
+      <th>Kickoff (UTC)</th>
+      <th>Home Team</th>
+      <th>Away Team</th>
+      <th>Your Prediction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @matches.each do |match| %>
+      <% existing_prediction = current_user.predictions.find_by(match: match) %>
+      
+      <tr>
+        <td><%= match.start_time.strftime("%Y-%m-%d %H:%M") %></td>
+        <td align="right"><strong><%= match.home_team.name %></strong></td>
+        <td align="left"><strong><%= match.away_team.name %></strong></td>
+        <td>
+          <% if match.started? %>
+            <span style="color: gray;">
+              Locked 🔒 
+              <% if existing_prediction %>
+                (<%= existing_prediction.predicted_home_score %> - <%= existing_prediction.predicted_away_score %>)
+              <% end %>
+            </span>
+          <% elsif existing_prediction %>
+            <span style="color: green;">✓ Predicted: <%= existing_prediction.predicted_home_score %> - <%= existing_prediction.predicted_away_score %></span>
+          <% else %>
+            <%= form_with model: Prediction.new, local: true do |f| %>
+              <%= f.hidden_field :match_id, value: match.id %>
+              <%= f.number_field :predicted_home_score, placeholder: 0, style: "width: 40px;", min: 0 %>
+              -
+              <%= f.number_field :predicted_away_score, placeholder: 0, style: "width: 40px;", min: 0 %>
+              <%= f.submit "Bet", style: "margin-left: 10px;" %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

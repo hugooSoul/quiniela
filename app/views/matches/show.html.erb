@@ -1,0 +1,16 @@
+<h1><%= @match.home_team.name %> vs <%= @match.away_team.name %></h1>
+<p><strong>Kickoff:</strong> <%= @match.start_time.strftime("%B %d, %Y - %H:%M UTC") %></p>
+<p><strong>Actual Score:</strong> <%= @match.home_score.nil? ? "TBD" : "#{@match.home_score} - #{@match.away_score}" %></p>
+
+<hr>
+
+<h3>Community Insights (Unlocked post-kickoff)</h3>
+<% if @match.started? %>
+  <ul>
+    <% @predictions.each do |prediction| %>
+      <li><strong><%= prediction.user.email %></strong> predicted: <%= prediction.predicted_home_score %> - <%= prediction.predicted_away_score %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color: orange; font-style: italic;">🔒 Community predictions are hidden until the match starts to ensure fairness.</p>
+<% end %>

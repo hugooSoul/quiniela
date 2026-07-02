@@ -1,0 +1,25 @@
+<h1>Create a New Match</h1>
+
+<%= form_with model: @match, local: true do |f| %>
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :tournament_id, "Tournament" %><br>
+    <%= f.collection_select :tournament_id, @tournaments, :id, :name, prompt: "Select a Tournament" %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :home_team_id, "Home Team" %><br>
+    <%= f.collection_select :home_team_id, @teams, :id, :name, prompt: "Select Home Team" %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :away_team_id, "Away Team" %><br>
+    <%= f.collection_select :away_team_id, @teams, :id, :name, prompt: "Select Away Team" %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :start_time, "Kickoff Time" %><br>
+    <%= f.datetime_field :start_time %>
+  </div>
+
+  <%= f.submit "Schedule Match", style: "background: #2ecc71; color: white; padding: 10px; border: none; cursor: pointer;" %>
+<% end %>
